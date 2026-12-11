@@ -60,28 +60,30 @@ const target=112500, rate=0.91;
 const fmt=ms=>{let n=Math.max(0,Math.ceil(ms/1000));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 function clock(){return elapsed+(running&&!paused?performance.now()-resumedAt:0)}
 function setStatus(t,error=false){$('status').textContent=t;$('status').classList.toggle('error',error)}
+function isSilent(){return $('voice').value==='__silent__'||!selected()}
 function autoScrollStage(){
   try{$('stage').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
-  const opt=$('jump').options[idx];
-  if(opt&&typeof opt.scrollIntoView==='function'){try{opt.scrollIntoView({block:'nearest'})}catch(e){}}
 }
 function voiceList(){
-  if(!S){$('voice').innerHTML='<option>Браузер не підтримує озвучення</option>';return}
   const current=$('voice').value;
-  const all=S.getVoices();
-  voices=all.filter(v=>/^uk(?:[-_]|$)/i.test(v.lang)||/Ukrainian|Українськ/i.test(v.name));
+  voices=S?S.getVoices().filter(v=>/^uk(?:[-_]|$)/i.test(v.lang)||/Ukrainian|Українськ/i.test(v.name)):[];
   voices.sort((a,b)=>(Number(b.localService)-Number(a.localService))||a.name.localeCompare(b.name));
   $('voice').innerHTML='';
-  if(!voices.length){
-    $('voice').add(new Option(all.length?'Український голос не знайдено':'Завантаження голосів…',''));
-    if(all.length)setStatus('У системі не знайдено український голос',true);
-    return;
+  if(voices.length){
+    for(const v of voices) $('voice').add(new Option(v.name+(v.localService?' (локальний)':' (онлайн)'),v.voiceURI));
+    $('voice').add(new Option('Без голосу (лише показ слайдів)','__silent__'));
+    if($('voice').querySelector(`option[value="${CSS.escape(current)}"]`))$('voice').value=current;
+    if(!running&&!testing)setStatus(isSilent()?'Обрано режим без голосу':'Український голос готовий');
+  }else{
+    $('voice').add(new Option('Без голосу (український голос не знайдено)','__silent__'));
+    $('voice').value='__silent__';
+    if(!running&&!testing)setStatus('Українського голосу немає — увімкнено показ без голосу');
   }
-  for(const v of voices) $('voice').add(new Option(v.name+(v.localService?' (локальний)':' (онлайн)'),v.voiceURI));
-  if(voices.some(v=>v.voiceURI===current))$('voice').value=current;
-  if(!running&&!testing)setStatus('Український голос готовий');
 }
-function selected(){return voices.find(v=>v.voiceURI===$('voice').value)||voices[0]}
+function selected(){
+  if($('voice').value==='__silent__')return null;
+  return voices.find(v=>v.voiceURI===$('voice').value)||voices[0]||null;
+}
 function render(){
   $('slide').src=slides[idx].img;$('slide').alt=slides[idx].title;$('jump').value=idx;
   $('prev').disabled=idx===0;$('next').disabled=idx===slides.length-1;
@@ -99,29 +101,39 @@ function clearTimers(){clearTimeout(waitTimer);clearTimeout(watchdog);waitTimer=
 function stop(){
   token++;clearTimers();if(S)S.cancel();utterance=null;running=paused=active=testing=false;elapsed=0;part=0;phase='idle';$('quiz').style.display='none';controls();render();
 }
-function fail(msg){stop();setStatus(msg,true);$('introStatus').textContent=msg}
+function fail(msg){stop();setStatus(msg,true);if($('introStatus'))$('introStatus').textContent=msg}
 function begin(i=idx){
-  if(!S||!selected()){fail('Український голос не знайдено. Перевірте налаштування мовлення у браузері або системі.');return}
-  stop();idx=i;elapsed=0;resumedAt=performance.now();running=true;part=0;$('intro').classList.add('hidden');$('introStatus').textContent='';render();controls();advancePart();
+  if(!isSilent()&&(!S||!selected())){$('voice').value='__silent__'}
+  stop();idx=i;elapsed=0;resumedAt=performance.now();running=true;part=0;
+  if($('intro'))$('intro').classList.add('hidden');
+  if($('introStatus'))$('introStatus').textContent='';
+  render();controls();advancePart();
 }
 function wait(ms,next,kind){
   phase=kind;waitRemaining=ms;waitingUntil=performance.now()+ms;let id=token;
   waitTimer=setTimeout(()=>{if(id!==token||paused||!running)return;waitTimer=null;next()},ms);
 }
 function afterSlide(){
-  if(!running)return;let remaining=Math.max(3500,target-clock());
+  if(!running)return;
+  let remaining=isSilent()?3500:Math.max(3500,target-clock());
   wait(remaining,()=>{if(idx===slides.length-1){stop();$('fill').style.width='100%';setStatus('Інструктаж завершено. Перевірте знання та оформіть проходження.');return}idx++;part=0;elapsed=0;resumedAt=performance.now();render();advancePart()},'reflection');
 }
 function speak(text,onEnd){
-  const voice=selected();if(!voice){fail('Оберіть український голос.');return}
+  const voice=selected();
+  if(!S||!voice||$('voice').value==='__silent__'){
+    const ms=Math.max(2500,Math.min(9000,text.length*55));
+    active=false;phase='silent';
+    wait(ms,onEnd,'silent');
+    return;
+  }
   let id=token, u=new SpeechSynthesisUtterance(text);utterance=u;u.voice=voice;u.lang=voice.lang||'uk-UA';u.rate=rate;u.volume=1;u.pitch=1;
   active=true;phase='speech';
-  const guard=()=>{if(token===id&&active&&!paused)fail('Голос не відповідає. Перевірте інтернет або виберіть інший український голос.')};
+  const guard=()=>{if(token===id&&active&&!paused){active=false;const ms=Math.max(2500,Math.min(9000,text.length*55));phase='silent';wait(ms,onEnd,'silent')}};
   watchdog=setTimeout(guard,18000);
   u.onstart=()=>{if(token!==id)return;clearTimeout(watchdog);watchdog=setTimeout(guard,60000)};
   u.onend=()=>{if(token!==id)return;clearTimeout(watchdog);active=false;utterance=null;onEnd()};
-  u.onerror=e=>{if(token!==id)return;if(e.error==='interrupted'||e.error==='canceled')return;fail('Озвучення перервано: '+e.error+'. Перевірте голос і запустіть знову.')};
-  try{S.speak(u)}catch(e){fail('Не вдалося запустити голос.')}
+  u.onerror=e=>{if(token!==id)return;if(e.error==='interrupted'||e.error==='canceled')return;clearTimeout(watchdog);active=false;utterance=null;const ms=Math.max(2500,Math.min(9000,text.length*55));phase='silent';wait(ms,onEnd,'silent')};
+  try{S.speak(u)}catch(e){guard()}
 }
 function advancePart(){
   if(!running||paused)return;
@@ -135,22 +147,31 @@ function togglePause(){
   if(!paused){
     elapsed=clock();paused=true;clearTimeout(watchdog);
     if(waitTimer){waitRemaining=Math.max(0,waitingUntil-performance.now());clearTimeout(waitTimer);waitTimer=null}
-    if(active)S.pause();
+    if(active&&S)S.pause();
   }else{
     paused=false;resumedAt=performance.now();
-    if(active){S.resume();let id=token;watchdog=setTimeout(()=>{if(id===token&&active&&!paused)fail('Голос не відновився. Запустіть слайд повторно.')},65000)}
+    if(active&&S){S.resume();let id=token;watchdog=setTimeout(()=>{if(id===token&&active&&!paused)fail('Голос не відновився. Запустіть слайд повторно.')},65000)}
     else if(phase==='quiz')wait(waitRemaining,()=>{$('quiz').style.display='none';part++;advancePart()},'quiz');
     else if(phase==='reflection')afterSlide();
+    else if(phase==='silent')wait(waitRemaining,()=>{part++;if(!paused)advancePart()},'silent');
     else advancePart();
   }
   controls();
 }
 function navigate(i){if(i<0||i>=slides.length)return;let was=running;stop();idx=i;render();if(was)begin(i);else setStatus('Готово до показу слайда '+(idx+1))}
 function test(){
-  if(running||testing)return;if(!selected()){fail('Український голос не знайдено.');return}
-  testing=true;controls();setStatus('Перевірка голосу…');speak('Вітаю! Ви слухаєте вступний інструктаж з охорони праці українською мовою.',()=>{testing=false;controls();setStatus('Перевірку завершено. Якщо чути голос, можна починати.')});
+  if(running||testing)return;
+  if(isSilent()){setStatus('Обрано показ без голосу — озвучення вимкнено.');return}
+  testing=true;controls();setStatus('Перевірка голосу…');
+  speak('Вітаю! Ви слухаєте вступний інструктаж з охорони праці українською мовою.',()=>{testing=false;controls();setStatus('Перевірку завершено. Якщо чути голос, можна починати.')});
 }
-$('go').onclick=()=>begin(idx);$('closehelp').onclick=()=>$('intro').classList.add('hidden');$('start').onclick=()=>running?(stop(),setStatus('Зупинено')):begin(idx);$('pause').onclick=togglePause;$('prev').onclick=()=>navigate(idx-1);$('next').onclick=()=>navigate(idx+1);$('jump').onchange=()=>navigate(Number($('jump').value));$('test').onclick=test;
+if($('go'))$('go').onclick=()=>begin(idx);
+if($('closehelp'))$('closehelp').onclick=()=>$('intro').classList.add('hidden');
+$('start').onclick=()=>running?(stop(),setStatus('Зупинено')):begin(idx);
+$('pause').onclick=togglePause;$('prev').onclick=()=>navigate(idx-1);$('next').onclick=()=>navigate(idx+1);
+$('jump').onchange=()=>navigate(Number($('jump').value));
+$('voice').onchange=()=>{if(!running&&!testing)setStatus(isSilent()?'Обрано режим без голосу':'Український голос готовий')};
+$('test').onclick=test;
 $('full').onclick=async()=>{
   try{
     if(document.fullscreenElement)await document.exitFullscreen();
@@ -168,6 +189,14 @@ $('stage').addEventListener('touchend',e=>{
 },{passive:true});
 document.addEventListener('keydown',e=>{if(['SELECT','BUTTON','INPUT'].includes(document.activeElement?.tagName))return;if(e.code==='Space'){e.preventDefault();running?togglePause():begin(idx)}if(e.key==='ArrowRight')navigate(idx+1);if(e.key==='ArrowLeft')navigate(idx-1)});
 window.addEventListener('beforeunload',()=>S?.cancel());
-setInterval(()=>{if(!running)return;let ms=clock();$('fill').style.width=(100*(idx+Math.min(1,ms/target))/slides.length)+'%';if(phase==='quiz'&&!paused)$('quiz').textContent='Подумайте над відповіддю · '+fmt(waitingUntil-performance.now());let t=paused?'Пауза':phase==='reflection'?'Пауза на осмислення':phase==='quiz'?'Час відповісти':'Озвучення';setStatus(t+' · слайд '+(idx+1)+'/'+slides.length+' · '+fmt(ms))},250);
-render();controls();voiceList();if(S){S.onvoiceschanged=voiceList;setTimeout(voiceList,800);setTimeout(voiceList,2500)}
+setInterval(()=>{
+  if(!running)return;
+  let ms=clock();
+  $('fill').style.width=(100*(idx+Math.min(1,ms/target))/slides.length)+'%';
+  if(phase==='quiz'&&!paused)$('quiz').textContent='Подумайте над відповіддю · '+fmt(waitingUntil-performance.now());
+  let t=paused?'Пауза':phase==='reflection'?'Пауза на осмислення':phase==='quiz'?'Час відповісти':phase==='silent'?'Показ без голосу':'Озвучення';
+  setStatus(t+' · слайд '+(idx+1)+'/'+slides.length+' · '+fmt(ms));
+},250);
+render();controls();voiceList();
+if(S){S.onvoiceschanged=voiceList;setTimeout(voiceList,800);setTimeout(voiceList,2500)}
 </script></body></html>
