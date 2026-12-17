@@ -18,3 +18,45 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+// ---------------------------------------------------------------------
+// Пошук/фільтр матеріалів на сторінках категорій (tests.html, briefings.html
+// та ін.). Працює з будь-якою кількістю блоків <article class="item">,
+// нічого додатково налаштовувати на новій сторінці не треба —
+// досить вставити розмітку пошуку (інпут #material-search) над списком.
+// Шукає по заголовку, опису й примітці кожного блока.
+// ---------------------------------------------------------------------
+document.addEventListener('DOMContentLoaded', function () {
+  var input = document.getElementById('material-search');
+  var list = document.querySelector('.materials .container');
+  if (!input || !list) return;
+
+  var items = Array.prototype.slice.call(list.querySelectorAll('.item'));
+  var noResults = document.querySelector('.no-results');
+  var countEl = document.querySelector('.search-count');
+
+  function normalize(text) {
+    return (text || '').toLowerCase().trim();
+  }
+
+  function applyFilter() {
+    var query = normalize(input.value);
+    var shown = 0;
+
+    items.forEach(function (item) {
+      var haystack = normalize(item.textContent);
+      var match = query === '' || haystack.indexOf(query) !== -1;
+      item.hidden = !match;
+      if (match) shown++;
+    });
+
+    if (noResults) noResults.hidden = shown !== 0;
+    if (countEl) {
+      countEl.textContent = query === ''
+        ? ''
+        : 'Знайдено: ' + shown + ' із ' + items.length;
+    }
+  }
+
+  input.addEventListener('input', applyFilter);
+});
