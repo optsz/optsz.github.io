@@ -218,3 +218,22 @@ p{ margin:0 0 1em; }
   padding:10px 16px; z-index:100; border-radius:var(--radius);
 }
 .skip-link:focus{ left:12px; top:12px; }
+
+/* ------------------------- Пошук матеріалів на сторінці категорії ------------------------- */
+.search-box{ position:relative; max-width:420px; margin:20px 0 4px; }
+.search-box input[type="search"]{
+  width:100%; font-family:var(--font-body); font-size:16px;
+  padding:12px 16px 12px 42px; border:1px solid var(--line); border-radius:var(--radius-lg);
+  background:var(--bg-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233c5856' stroke-width='1.8'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;
+  color:var(--ink);
+}
+.search-box input[type="search"]::placeholder{ color:#7e928f; }
+.search-box input[type="search"]:focus{ border-color:var(--teal); }
+.is-gold-section .search-box input[type="search"]:focus{ border-color:var(--gold); }
+.search-count{ font-size:13px; color:var(--ink-soft); margin:0 0 16px; }
+.no-results{
+  border:1px dashed var(--line); border-radius:var(--radius-lg);
+  padding:22px; color:var(--ink-soft); font-size:14.5px; background:var(--bg-panel);
+}
+.no-results[hidden]{ display:none; }
+.item[hidden]{ display:none; } /* потрібно явно, бо вище .item вже має display:flex */
