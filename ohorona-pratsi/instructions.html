@@ -9,6 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.materials .item{margin-bottom:12px;gap:12px}
+.materials .item h3{line-height:1.4;overflow-wrap:anywhere}
+.materials .item .meta{color:var(--ink-soft)}
+.cat-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cat-actions .btn{justify-content:center;min-height:44px}
+.cat-actions .secondary{background:transparent;color:var(--teal-deep);border:1px solid var(--teal)}
+.cat-actions .secondary:hover{background:var(--teal-deep);color:white}
+.cat-no{color:var(--teal-deep);white-space:nowrap;margin-right:.55em}
+@media(max-width:630px){.cat-actions{width:100%}.item .cat-actions .btn{flex:auto;padding:9px 12px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти до вмісту</a>
@@ -38,13 +49,14 @@
       <div class="container">
       <h2>Інструкції з охорони праці</h2>
       <p>Інструкції за професіями та видами робіт, затверджені на підприємстві.</p>
+<p><a href="presentations.html">Навчальні презентації та вступний інструктаж →</a></p>
     </div>
   </section>
 
   <section class="materials">
     <div class="container">
   <div class="search-box">
-  <input type="search" id="material-search" placeholder="Пошук за назвою або описом…" aria-label="Пошук матеріалів">
+  <input type="search" id="material-search" placeholder="Пошук за номером або назвою…" aria-label="Пошук матеріалів">
 </div>
 <p class="search-count" aria-live="polite"></p>
 
@@ -63,8 +75,10 @@
            або лишити як орієнтир формату.
       -->
 
-      <!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
-      <article class="item">
+      
+<!-- Для нової картки змініть номер, назву й обидва шляхи. Якщо є лише один формат, залиште одну кнопку. -->
+<!-- Приклад для копіювання (приховано)
+<article class="item">
         <div class="item-text">
           <h3>Приклад: Вступний інструктаж з охорони праці <span class="example-flag">приклад</span></h3>
           <p>Короткий опис — для кого призначений матеріал і що він охоплює.</p>
@@ -75,32 +89,874 @@
           Відкрити
         </a>
       </article>
-      <!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
-
-      <!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
-      <article class="item">
-        <div class="item-text">
-          <h3>Приклад: Інструктаж на робочому місці <span class="example-flag">приклад</span></h3>
-          <p>Короткий опис матеріалу.</p>
-          <span class="meta">Приклад файлу — замініть на реальний матеріал</span>
-        </div>
-        <a class="btn" href="files/pdf/instructions-example-2.pdf">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg></span>
-          Відкрити
-        </a>
-      </article>
-      <!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
- <article class="item">
-        <div class="item-text">
-          <h3>Інструкція з охорони праці <span class="example-flag">№1</span></h3>
-          <p>Для машиністів насосних установок</p>
-          <span class="meta">Цех водопостачання, КНС</span>
-        </div>
-        <a class="btn" href="files/pdf/№1.pdf">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg></span>
-          Відкрити
-        </a>
-      </article>     
+-->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№1</span> Машиніст насосних установок</h3>
+    <span class="meta">Цех водопостачання, КНС</span>
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№1.pdf" aria-label="PDF — Машиніст насосних установок">PDF</a>
+<a class="btn secondary" href="files/presentations/1.html" aria-label="Презентація — Машиніст насосних установок">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№2</span> Переміщення територією підприємства до виробничих будівель і споруд</h3>
+    <span class="meta">Для всіх працівників</span>
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№2.pdf" aria-label="PDF — Переміщення територією підприємства до виробничих будівель і споруд">PDF</a>
+<a class="btn secondary" href="files/presentations/2.html" aria-label="Презентація — Переміщення територією підприємства до виробничих будівель і споруд">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№3</span> Стропальник (зачіплювач) під час роботи з вантажопідіймальними кранами</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№3.pdf" aria-label="PDF — Стропальник (зачіплювач) під час роботи з вантажопідіймальними кранами">PDF</a>
+<a class="btn secondary" href="files/presentations/3.html" aria-label="Презентація — Стропальник (зачіплювач) під час роботи з вантажопідіймальними кранами">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№4</span> Електромонтер з ремонту та обслуговування електроустаткування</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№4.pdf" aria-label="PDF — Електромонтер з ремонту та обслуговування електроустаткування">PDF</a>
+<a class="btn secondary" href="files/presentations/4.html" aria-label="Презентація — Електромонтер з ремонту та обслуговування електроустаткування">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№5</span> Оператор на фільтрах</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№5.pdf" aria-label="PDF — Оператор на фільтрах">PDF</a>
+<a class="btn secondary" href="files/presentations/5.html" aria-label="Презентація — Оператор на фільтрах">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№6</span> Лаборант хіміко-бактеріологічного аналізу • водопостачання</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№6.pdf" aria-label="PDF — Лаборант хіміко-бактеріологічного аналізу • водопостачання">PDF</a>
+<a class="btn secondary" href="files/presentations/6.html" aria-label="Презентація — Лаборант хіміко-бактеріологічного аналізу • водопостачання">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№7</span> Слюсар-ремонтник</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№7.pdf" aria-label="PDF — Слюсар-ремонтник">PDF</a>
+<a class="btn secondary" href="files/presentations/7.html" aria-label="Презентація — Слюсар-ремонтник">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№8</span> Лаборант хіміко-бактеріологічного аналізу • ОСК</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№8.pdf" aria-label="PDF — Лаборант хіміко-бактеріологічного аналізу • ОСК">PDF</a>
+<a class="btn secondary" href="files/presentations/8.html" aria-label="Презентація — Лаборант хіміко-бактеріологічного аналізу • ОСК">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№9</span> Слюсар аварійно-відновлювальних робіт (АВР) • очисні споруди каналізації (ОСК)</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№9.pdf" aria-label="PDF — Слюсар аварійно-відновлювальних робіт (АВР) • очисні споруди каналізації (ОСК)">PDF</a>
+<a class="btn secondary" href="files/presentations/9.html" aria-label="Презентація — Слюсар аварійно-відновлювальних робіт (АВР) • очисні споруди каналізації (ОСК)">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№10</span> Слюсар аварійно-відновлювальних робіт (АВР) • дільниця водопровідних мереж</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№10.pdf" aria-label="PDF — Слюсар аварійно-відновлювальних робіт (АВР) • дільниця водопровідних мереж">PDF</a>
+<a class="btn secondary" href="files/presentations/10.html" aria-label="Презентація — Слюсар аварійно-відновлювальних робіт (АВР) • дільниця водопровідних мереж">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№11</span> Слюсар-сантехнік</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№11.pdf" aria-label="PDF — Слюсар-сантехнік">PDF</a>
+<a class="btn secondary" href="files/presentations/11.html" aria-label="Презентація — Слюсар-сантехнік">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№12</span> Слюсар аварійно-відновлювальних робіт (АВР) • водопостачання</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№12.pdf" aria-label="PDF — Слюсар аварійно-відновлювальних робіт (АВР) • водопостачання">PDF</a>
+<a class="btn secondary" href="files/presentations/12.html" aria-label="Презентація — Слюсар аварійно-відновлювальних робіт (АВР) • водопостачання">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№13</span> Загальні вимоги охорони праці для працівників МКП «Покровводоканал»</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№13.pdf" aria-label="PDF — Загальні вимоги охорони праці для працівників МКП «Покровводоканал»">PDF</a>
+<a class="btn secondary" href="files/presentations/13.html" aria-label="Презентація — Загальні вимоги охорони праці для працівників МКП «Покровводоканал»">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№14</span> Машиніст екскаватора</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№14.pdf" aria-label="PDF — Машиніст екскаватора">PDF</a>
+<a class="btn secondary" href="files/presentations/14.html" aria-label="Презентація — Машиніст екскаватора">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№15</span> Газозварник і газорізальник</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№15.pdf" aria-label="PDF — Газозварник і газорізальник">PDF</a>
+<a class="btn secondary" href="files/presentations/15.html" aria-label="Презентація — Газозварник і газорізальник">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№16</span> Слюсар з ремонту автомобілів</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№16.pdf" aria-label="PDF — Слюсар з ремонту автомобілів">PDF</a>
+<a class="btn secondary" href="files/presentations/16.html" aria-label="Презентація — Слюсар з ремонту автомобілів">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№17</span> Робота з етилованим бензином</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№17.pdf" aria-label="PDF — Робота з етилованим бензином">PDF</a>
+<a class="btn secondary" href="files/presentations/17.html" aria-label="Презентація — Робота з етилованим бензином">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№18</span> Прибиральниця службових приміщень</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№18.pdf" aria-label="PDF — Прибиральниця службових приміщень">PDF</a>
+<a class="btn secondary" href="files/presentations/18.html" aria-label="Презентація — Прибиральниця службових приміщень">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№19</span> Заходи пожежної безпеки в МКП «Покровводоканал»</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№19.pdf" aria-label="PDF — Заходи пожежної безпеки в МКП «Покровводоканал»">PDF</a>
+<a class="btn secondary" href="files/presentations/19.html" aria-label="Презентація — Заходи пожежної безпеки в МКП «Покровводоканал»">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№20</span> Водій автотранспорту категорії «В»</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№20.pdf" aria-label="PDF — Водій автотранспорту категорії «В»">PDF</a>
+<a class="btn secondary" href="files/presentations/20.html" aria-label="Презентація — Водій автотранспорту категорії «В»">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№21</span> Перша долікарняна допомога потерпілим</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№21.pdf" aria-label="PDF — Перша долікарняна допомога потерпілим">PDF</a>
+<a class="btn secondary" href="files/presentations/21.html" aria-label="Презентація — Перша долікарняна допомога потерпілим">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№22</span> Експлуатація внутрішнього протипожежного водопроводу</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№22.pdf" aria-label="PDF — Експлуатація внутрішнього протипожежного водопроводу">PDF</a>
+<a class="btn secondary" href="files/presentations/22.html" aria-label="Презентація — Експлуатація внутрішнього протипожежного водопроводу">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№23</span> Використання вуглекислотного вогнегасника</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№23.pdf" aria-label="PDF — Використання вуглекислотного вогнегасника">PDF</a>
+<a class="btn secondary" href="files/presentations/23.html" aria-label="Презентація — Використання вуглекислотного вогнегасника">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№24</span> Використання порошкового вогнегасника</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№24.pdf" aria-label="PDF — Використання порошкового вогнегасника">PDF</a>
+<a class="btn secondary" href="files/presentations/24.html" aria-label="Презентація — Використання порошкового вогнегасника">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№25</span> Оператор хлораторних установок</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№25.pdf" aria-label="PDF — Оператор хлораторних установок">PDF</a>
+<a class="btn secondary" href="files/presentations/25.html" aria-label="Презентація — Оператор хлораторних установок">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№26</span> Водій газобалонного автомобіля</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№26.pdf" aria-label="PDF — Водій газобалонного автомобіля">PDF</a>
+<a class="btn secondary" href="files/presentations/26.html" aria-label="Презентація — Водій газобалонного автомобіля">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№27</span> Направлення водія у відрядження</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№27.pdf" aria-label="PDF — Направлення водія у відрядження">PDF</a>
+<a class="btn secondary" href="files/presentations/27.html" aria-label="Презентація — Направлення водія у відрядження">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№28</span> Контролер водопровідного господарства • міський і приватний сектор</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№28.pdf" aria-label="PDF — Контролер водопровідного господарства • міський і приватний сектор">PDF</a>
+<a class="btn secondary" href="files/presentations/28.html" aria-label="Презентація — Контролер водопровідного господарства • міський і приватний сектор">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№29</span> Комірник</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№29.pdf" aria-label="PDF — Комірник">PDF</a>
+<a class="btn secondary" href="files/presentations/29.html" aria-label="Презентація — Комірник">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№30</span> Стерилізаторник (апаратник) • стерилізатор КВ-75 та автоклав ГК-100</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№30.pdf" aria-label="PDF — Стерилізаторник (апаратник) • стерилізатор КВ-75 та автоклав ГК-100">PDF</a>
+<a class="btn secondary" href="files/presentations/30.html" aria-label="Презентація — Стерилізаторник (апаратник) • стерилізатор КВ-75 та автоклав ГК-100">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№31</span> Робота на свердлильному верстаті</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№31.pdf" aria-label="PDF — Робота на свердлильному верстаті">PDF</a>
+<a class="btn secondary" href="files/presentations/31.html" aria-label="Презентація — Робота на свердлильному верстаті">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№32</span> Експлуатація, зберігання і транспортування газових балонів</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№32.pdf" aria-label="PDF — Експлуатація, зберігання і транспортування газових балонів">PDF</a>
+<a class="btn secondary" href="files/presentations/32.html" aria-label="Презентація — Експлуатація, зберігання і транспортування газових балонів">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№33</span> Організація безпечного ведення земляних робіт</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№33.pdf" aria-label="PDF — Організація безпечного ведення земляних робіт">PDF</a>
+<a class="btn secondary" href="files/presentations/33.html" aria-label="Презентація — Організація безпечного ведення земляних робіт">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№34</span> І група з електробезпеки</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№34.pdf" aria-label="PDF — І група з електробезпеки">PDF</a>
+<a class="btn secondary" href="files/presentations/34.html" aria-label="Презентація — І група з електробезпеки">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№35</span> Драбини, риштовання, запобіжні пояси та страхувальні канати</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№35.pdf" aria-label="PDF — Драбини, риштовання, запобіжні пояси та страхувальні канати">PDF</a>
+<a class="btn secondary" href="files/presentations/35.html" aria-label="Презентація — Драбини, риштовання, запобіжні пояси та страхувальні канати">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№36</span> Оператор на решітках</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№36.pdf" aria-label="PDF — Оператор на решітках">PDF</a>
+<a class="btn secondary" href="files/presentations/36.html" aria-label="Презентація — Оператор на решітках">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№37</span> Слюсар контрольно-вимірювальних приладів і автоматики</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№37.pdf" aria-label="PDF — Слюсар контрольно-вимірювальних приладів і автоматики">PDF</a>
+<a class="btn secondary" href="files/presentations/37.html" aria-label="Презентація — Слюсар контрольно-вимірювальних приладів і автоматики">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№38</span> Робота з комп’ютерною та офісною технікою</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№38.pdf" aria-label="PDF — Робота з комп’ютерною та офісною технікою">PDF</a>
+<a class="btn secondary" href="files/presentations/38.html" aria-label="Презентація — Робота з комп’ютерною та офісною технікою">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№39</span> Шиномонтажні роботи</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№39.pdf" aria-label="PDF — Шиномонтажні роботи">PDF</a>
+<a class="btn secondary" href="files/presentations/39.html" aria-label="Презентація — Шиномонтажні роботи">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№40</span> Оператор дистанційного пульта керування у водопровідно-каналізаційному господарстві</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№40.pdf" aria-label="PDF — Оператор дистанційного пульта керування у водопровідно-каналізаційному господарстві">PDF</a>
+<a class="btn secondary" href="files/presentations/40.html" aria-label="Презентація — Оператор дистанційного пульта керування у водопровідно-каналізаційному господарстві">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№41</span> Робота на заточувальному верстаті</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№41.pdf" aria-label="PDF — Робота на заточувальному верстаті">PDF</a>
+<a class="btn secondary" href="files/presentations/41.html" aria-label="Презентація — Робота на заточувальному верстаті">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№42</span> Оператор на первинних відстійниках</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№42.pdf" aria-label="PDF — Оператор на первинних відстійниках">PDF</a>
+<a class="btn secondary" href="files/presentations/42.html" aria-label="Презентація — Оператор на первинних відстійниках">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№43</span> Пожежна безпека в лабораторії</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№43.pdf" aria-label="PDF — Пожежна безпека в лабораторії">PDF</a>
+<a class="btn secondary" href="files/presentations/43.html" aria-label="Презентація — Пожежна безпека в лабораторії">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№44</span> Застосування бензинових ламп ЛБ-1 і ЛБ-2 у колодязях</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№44.pdf" aria-label="PDF — Застосування бензинових ламп ЛБ-1 і ЛБ-2 у колодязях">PDF</a>
+<a class="btn secondary" href="files/presentations/44.html" aria-label="Презентація — Застосування бензинових ламп ЛБ-1 і ЛБ-2 у колодязях">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№45</span> Робота з ручним електроінструментом</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№45.pdf" aria-label="PDF — Робота з ручним електроінструментом">PDF</a>
+<a class="btn secondary" href="files/presentations/45.html" aria-label="Презентація — Робота з ручним електроінструментом">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№46</span> Оператор на вторинних відстійниках</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№46.pdf" aria-label="PDF — Оператор на вторинних відстійниках">PDF</a>
+<a class="btn secondary" href="files/presentations/46.html" aria-label="Презентація — Оператор на вторинних відстійниках">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№47</span> Оператор комп’ютерного набору</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№47.pdf" aria-label="PDF — Оператор комп’ютерного набору">PDF</a>
+<a class="btn secondary" href="files/presentations/47.html" aria-label="Презентація — Оператор комп’ютерного набору">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№48</span> Оператор установок для зневоднення осаду</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№48.pdf" aria-label="PDF — Оператор установок для зневоднення осаду">PDF</a>
+<a class="btn secondary" href="files/presentations/48.html" aria-label="Презентація — Оператор установок для зневоднення осаду">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№49</span> Муляр</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№49.pdf" aria-label="PDF — Муляр">PDF</a>
+<a class="btn secondary" href="files/presentations/49.html" aria-label="Презентація — Муляр">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№50</span> Пробовідбірник</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№50.pdf" aria-label="PDF — Пробовідбірник">PDF</a>
+<a class="btn secondary" href="files/presentations/50.html" aria-label="Презентація — Пробовідбірник">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№51</span> Медсестра • передвиїзні медичні огляди водіїв</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№51.pdf" aria-label="PDF — Медсестра • передвиїзні медичні огляди водіїв">PDF</a>
+<a class="btn secondary" href="files/presentations/51.html" aria-label="Презентація — Медсестра • передвиїзні медичні огляди водіїв">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№52</span> Робота в нічний час</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№52.pdf" aria-label="PDF — Робота в нічний час">PDF</a>
+<a class="btn secondary" href="files/presentations/52.html" aria-label="Презентація — Робота в нічний час">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№53</span> Оператор споруд для видалення осаду</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№53.pdf" aria-label="PDF — Оператор споруд для видалення осаду">PDF</a>
+<a class="btn secondary" href="files/presentations/53.html" aria-label="Презентація — Оператор споруд для видалення осаду">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№54</span> Експлуатація трубопроводів для рідкого та газоподібного хлору</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№54.pdf" aria-label="PDF — Експлуатація трубопроводів для рідкого та газоподібного хлору">PDF</a>
+<a class="btn secondary" href="files/presentations/54.html" aria-label="Презентація — Експлуатація трубопроводів для рідкого та газоподібного хлору">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№55</span> Робота на суботнику та на закріпленій території</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№55.pdf" aria-label="PDF — Робота на суботнику та на закріпленій території">PDF</a>
+<a class="btn secondary" href="files/presentations/55.html" aria-label="Презентація — Робота на суботнику та на закріпленій території">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№56</span> Маляр</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№56.pdf" aria-label="PDF — Маляр">PDF</a>
+<a class="btn secondary" href="files/presentations/56.html" aria-label="Презентація — Маляр">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№57</span> Бактеріолог</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№57.pdf" aria-label="PDF — Бактеріолог">PDF</a>
+<a class="btn secondary" href="files/presentations/57.html" aria-label="Презентація — Бактеріолог">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№58</span> Засоби індивідуального захисту органів дихання</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№58.pdf" aria-label="PDF — Засоби індивідуального захисту органів дихання">PDF</a>
+<a class="btn secondary" href="files/presentations/58.html" aria-label="Презентація — Засоби індивідуального захисту органів дихання">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№59</span> Роботи в колодязях</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№59.pdf" aria-label="PDF — Роботи в колодязях">PDF</a>
+<a class="btn secondary" href="files/presentations/59.html" aria-label="Презентація — Роботи в колодязях">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№60</span> Нагляд за утриманням і безпечною експлуатацією вантажопідіймальних кранів</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№60.pdf" aria-label="PDF — Нагляд за утриманням і безпечною експлуатацією вантажопідіймальних кранів">PDF</a>
+<a class="btn secondary" href="files/presentations/60.html" aria-label="Презентація — Нагляд за утриманням і безпечною експлуатацією вантажопідіймальних кранів">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№61</span> Відповідальність за справний стан вантажопідіймальних кранів</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№61.pdf" aria-label="PDF — Відповідальність за справний стан вантажопідіймальних кранів">PDF</a>
+<a class="btn secondary" href="files/presentations/61.html" aria-label="Презентація — Відповідальність за справний стан вантажопідіймальних кранів">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№62</span> Організація безпечного переміщення вантажів кранами</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№62.pdf" aria-label="PDF — Організація безпечного переміщення вантажів кранами">PDF</a>
+<a class="btn secondary" href="files/presentations/62.html" aria-label="Презентація — Організація безпечного переміщення вантажів кранами">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№63</span> Прибиральник території</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№63.pdf" aria-label="PDF — Прибиральник території">PDF</a>
+<a class="btn secondary" href="files/presentations/63.html" aria-label="Презентація — Прибиральник території">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№64</span> Експлуатація пересувного бензинового генератора</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№64.pdf" aria-label="PDF — Експлуатація пересувного бензинового генератора">PDF</a>
+<a class="btn secondary" href="files/presentations/64.html" aria-label="Презентація — Експлуатація пересувного бензинового генератора">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№65</span> Підсобний робітник</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№65.pdf" aria-label="PDF — Підсобний робітник">PDF</a>
+<a class="btn secondary" href="files/presentations/65.html" aria-label="Презентація — Підсобний робітник">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№66</span> Покрівельник</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№66.pdf" aria-label="PDF — Покрівельник">PDF</a>
+<a class="btn secondary" href="files/presentations/66.html" aria-label="Презентація — Покрівельник">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№67</span> Організація газонебезпечних робіт</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№67.pdf" aria-label="PDF — Організація газонебезпечних робіт">PDF</a>
+<a class="btn secondary" href="files/presentations/67.html" aria-label="Презентація — Організація газонебезпечних робіт">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№68</span> Організація вогневих робіт на вибухопожежонебезпечних і вибухонебезпечних об’єктах</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№68.pdf" aria-label="PDF — Організація вогневих робіт на вибухопожежонебезпечних і вибухонебезпечних об’єктах">PDF</a>
+<a class="btn secondary" href="files/presentations/68.html" aria-label="Презентація — Організація вогневих робіт на вибухопожежонебезпечних і вибухонебезпечних об’єктах">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№69</span> Експлуатація паяльних ламп</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№69.pdf" aria-label="PDF — Експлуатація паяльних ламп">PDF</a>
+<a class="btn secondary" href="files/presentations/69.html" aria-label="Презентація — Експлуатація паяльних ламп">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№70</span> Зняття та встановлення коліс автомобіля</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№70.pdf" aria-label="PDF — Зняття та встановлення коліс автомобіля">PDF</a>
+<a class="btn secondary" href="files/presentations/70.html" aria-label="Презентація — Зняття та встановлення коліс автомобіля">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№71</span> Вантажно-розвантажувальні роботи, переміщення і складування матеріалів</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№71.pdf" aria-label="PDF — Вантажно-розвантажувальні роботи, переміщення і складування матеріалів">PDF</a>
+<a class="btn secondary" href="files/presentations/71.html" aria-label="Презентація — Вантажно-розвантажувальні роботи, переміщення і складування матеріалів">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№72</span> Валка, спилювання та підрізання дерев</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№72.pdf" aria-label="PDF — Валка, спилювання та підрізання дерев">PDF</a>
+<a class="btn secondary" href="files/presentations/72.html" aria-label="Презентація — Валка, спилювання та підрізання дерев">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№73</span> Ручне косіння</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№73.pdf" aria-label="PDF — Ручне косіння">PDF</a>
+<a class="btn secondary" href="files/presentations/73.html" aria-label="Презентація — Ручне косіння">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№74</span> Контролер водопровідного господарства • промисловий сектор</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№74.pdf" aria-label="PDF — Контролер водопровідного господарства • промисловий сектор">PDF</a>
+<a class="btn secondary" href="files/presentations/74.html" aria-label="Презентація — Контролер водопровідного господарства • промисловий сектор">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№75</span> Оператор хлораторної установки • гіпохлорит натрію</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№75.pdf" aria-label="PDF — Оператор хлораторної установки • гіпохлорит натрію">PDF</a>
+<a class="btn secondary" href="files/presentations/75.html" aria-label="Презентація — Оператор хлораторної установки • гіпохлорит натрію">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№76</span> Користування вантажопідіймальними машинами</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№76.pdf" aria-label="PDF — Користування вантажопідіймальними машинами">PDF</a>
+<a class="btn secondary" href="files/presentations/76.html" aria-label="Презентація — Користування вантажопідіймальними машинами">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№77</span> Користування побутовими електроприладами</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№77.pdf" aria-label="PDF — Користування побутовими електроприладами">PDF</a>
+<a class="btn secondary" href="files/presentations/77.html" aria-label="Презентація — Користування побутовими електроприладами">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№78</span> Робота з бензиновим тримером</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№78.pdf" aria-label="PDF — Робота з бензиновим тримером">PDF</a>
+<a class="btn secondary" href="files/presentations/78.html" aria-label="Презентація — Робота з бензиновим тримером">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№79</span> Робота з бензопилою</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№79.pdf" aria-label="PDF — Робота з бензопилою">PDF</a>
+<a class="btn secondary" href="files/presentations/79.html" aria-label="Презентація — Робота з бензопилою">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№80</span> Безпека працівників під час відряджень</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№80.pdf" aria-label="PDF — Безпека працівників під час відряджень">PDF</a>
+<a class="btn secondary" href="files/presentations/80.html" aria-label="Презентація — Безпека працівників під час відряджень">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№81</span> Електрослюсар</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№81.pdf" aria-label="PDF — Електрослюсар">PDF</a>
+<a class="btn secondary" href="files/presentations/81.html" aria-label="Презентація — Електрослюсар">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№82</span> Роботи на висоті</h3>
+    <span class="meta">Номер за назвою файлу PDF та заголовком презентації.</span>
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№82.pdf" aria-label="PDF — Роботи на висоті">PDF</a>
+<a class="btn secondary" href="files/presentations/82.html" aria-label="Презентація — Роботи на висоті">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№83</span> Електромонтажник з освітлення та освітлювальних мереж</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№83.pdf" aria-label="PDF — Електромонтажник з освітлення та освітлювальних мереж">PDF</a>
+<a class="btn secondary" href="files/presentations/83.html" aria-label="Презентація — Електромонтажник з освітлення та освітлювальних мереж">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№84</span> Обробка виробничих приміщень та обладнання дезінфекційними розчинами</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№84.pdf" aria-label="PDF — Обробка виробничих приміщень та обладнання дезінфекційними розчинами">PDF</a>
+<a class="btn secondary" href="files/presentations/84.html" aria-label="Презентація — Обробка виробничих приміщень та обладнання дезінфекційними розчинами">Презентація</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№85</span> Цивільний захист • дії працівників у разі оголошення повітряної тривоги</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№85.pdf" aria-label="PDF — Цивільний захист • дії працівників у разі оголошення повітряної тривоги">PDF</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№86</span> Водій вантажного автомобіля категорій C1 і C</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№86.pdf" aria-label="PDF — Водій вантажного автомобіля категорій C1 і C">PDF</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
+<!-- ====== ОДИН МАТЕРІАЛ: цей блок можна копіювати ====== -->
+<article class="item">
+  <div class="item-text">
+    <h3><span class="cat-no">№87</span> Ручне електродугове зварювання металів • електрозварник</h3>
+    
+  </div>
+  <div class="cat-actions"><a class="btn" href="files/pdf/№87.pdf" aria-label="PDF — Ручне електродугове зварювання металів • електрозварник">PDF</a></div>
+</article>
+<!-- ====== КІНЕЦЬ БЛОКУ МАТЕРІАЛУ ====== -->
 <p class="no-results" hidden>За вашим запитом нічого не знайдено. Спробуйте інший запит.</p>
     </div>
   </section>
@@ -120,5 +976,24 @@
   </div>
 </footer>
 <script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const input=document.querySelector('#material-search'),items=[...document.querySelectorAll('.materials .item')];
+ const clean=s=>s.toLowerCase().replace(/[’'ʼ]/g,'').replace(/[-–—]/g,' ').trim();
+ function search(){
+ const q=clean(input.value),m=q.match(/^№?\s*(\d+)\s*(.*)$/),words=(m?m[2]:q).split(/\s+/);
+ let n=0;
+ for(const item of items){
+ const text=clean(item.querySelector('.item-text').textContent);
+ const num=text.match(/№\s*(\d+)/);
+ item.hidden=!!((m&&Number(num?.[1])!==Number(m[1]))||!words.every(w=>text.includes(w)));
+ if(!item.hidden)n++;
+ }
+ document.querySelector('.search-count').textContent=q?'Знайдено '+n+' із '+items.length:'Усього матеріалів — '+n;
+ document.querySelector('.no-results').hidden=n>0;
+ }
+ input.addEventListener('input',search);search()
+});
+</script>
 </body>
 </html>
